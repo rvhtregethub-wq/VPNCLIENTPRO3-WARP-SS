@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سازنده YAML زنجیره Shadowsocks داخل WARP (AmneziaWG) | @vpnclientpro3</title>
+<style>
+  :root {
+    --bg: #0b0f19;
+    --card: #121829;
+    --border: #232d45;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #00e5ff;
+    --accent2: #7c3aed;
+    --ok: #10b981;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Tahoma, sans-serif; }
+  body { background: var(--bg); color: var(--text); line-height: 1.7; padding-bottom: 40px; }
+  header {
+    background: linear-gradient(90deg, #0f172a, #1e1b4b);
+    border-bottom: 1px solid var(--accent);
+    padding: 12px 16px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  header a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.15rem;
+    letter-spacing: 0.5px;
+  }
+  .container { max-width: 920px; margin: 20px auto; padding: 0 14px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  }
+  h1 { font-size: 1.3rem; color: #fff; margin-bottom: 8px; }
+  h2 { font-size: 1.05rem; color: var(--accent); margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+  .desc { font-size: 0.88rem; color: var(--muted); margin-bottom: 8px; }
+  .benefits { list-style: none; display: grid; gap: 6px; font-size: 0.92rem; color: #cbd5e1; margin-top: 10px; }
+  label { display: block; font-size: 0.85rem; color: var(--muted); margin: 10px 0 4px; }
+  input[type="text"], input[type="number"], textarea {
+    width: 100%;
+    background: #090d16;
+    border: 1px solid var(--border);
+    color: #fff;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    outline: none;
+    direction: ltr;
+    text-align: left;
+    font-family: Consolas, Monaco, monospace;
+  }
+  input:focus, textarea:focus { border-color: var(--accent); }
+  .file-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0 10px;
+  }
+  .file-btn {
+    display: inline-block;
+    background: #1e293b;
+    border: 1px dashed var(--accent);
+    color: var(--accent);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  .file-btn:hover { background: #263449; }
+  input[type="file"] { display: none; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  button {
+    flex: 1;
+    min-width: 130px;
+    padding: 11px 16px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .btn-primary { background: linear-gradient(90deg, var(--accent2), #2563eb); color: #fff; }
+  .btn-ok { background: var(--ok); color: #052e16; }
+  .btn-copy { background: var(--accent); color: #042f2e; }
+  button:active { transform: scale(0.98); }
+  #output {
+    width: 100%;
+    min-height: 420px;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: #a5f3fc;
+    background: #050811;
+    margin-top: 10px;
+    white-space: pre;
+    overflow: auto;
+  }
+  .status {
+    margin-top: 10px;
+    font-size: 0.86rem;
+    color: var(--ok);
+    min-height: 22px;
+  }
+  .err { color: #f87171; }
+  footer { text-align: center; margin-top: 24px; font-size: 0.85rem; color: var(--muted); }
+  footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="https://t.me/vpnclientpro3" target="_blank">📢 کانال تلگرام: @vpnclientpro3</a>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>شادوساکس (Shadowsocks) داخل WARP (AmneziaWG)</h1>
+    <p class="desc">
+      وقتی سرور Shadowsocks مستقیم وصل نمی‌شود، اول با WARP از فیلتر رد شوید، بعد Shadowsocks را داخل همان تونل وصل کنید.
+    </p>
+    <ul class="benefits">
+      <li>✅ آی‌پی خروجی دیگر IP وارپ نیست، IP شادوساکس است</li>
+      <li>✅ سرور SS بلاک‌شده داخل WARP زنده می‌شود</li>
+      <li>✅ چون مستقیم کار نمی‌کنند، خلوت‌ترند و عمر بیشتری دارند</li>
+      <li>✅ چون روی UDP است، تماس‌های تلگرام و واتساپ روی این روش جواب می‌دهد</li>
+      <li>✅ سایت‌های ایرانی مستقیم باز می‌شوند و از زنجیره رد نمی‌شوند</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>۱. کانفیگ وارپ (AmneziaWG)</h2>
+    <p class="desc">متن کامل فایل <b>.conf</b> وارپ را پیست کنید؛ همان که بخش‌های <code>[Interface]</code> و <code>[Peer]</code> دارد (یا از مدیریت فایل انتخاب کنید):</p>
+    <div class="file-row">
+      <label class="file-btn" for="warpFile">📂 انتخاب فایل .conf از مدیریت فایل</label>
+      <input type="file" id="warpFile" accept=".conf,.txt,.wg">
+      <span id="fileName" style="font-size:0.82rem;color:#94a3b8;">فایلی انتخاب نشده</span>
+    </div>
+    <textarea id="warpConf" rows="10" placeholder="[Interface]
+PrivateKey = ...
+Address = 172.16.0.2/32
+DNS = 1.1.1.1
+MTU = 1280
+Jc = 4
+Jmin = 40
+Jmax = 70
+S1 = 0
+S2 = 0
+S3 = 0
+S4 = 0
+H1 = 1
+H2 = 2
+H3 = 3
+H4 = 4
+
+[Peer]
+PublicKey = bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+AllowedIPs = 0.0.0.0/0, ::/0
+Endpoint = 162.159.192.43:3854
+PersistentKeepalive = 5"></textarea>
+  </div>
+
+  <div class="card">
+    <h2>۲. لینک Shadowsocks</h2>
+    <p class="desc">لینک کامل <code>ss://</code> را پیست کنید؛ هم قالب رمزگذاری‌شده (base64) قبول است، هم قالب سادهٔ <code>method:password@server:port</code>.</p>
+    <textarea id="ssLink" rows="3" placeholder="ss://..."></textarea>
+  </div>
+
+  <div class="card">
+    <h2>۳. تغییر نام کانفیگ و خروجی فایل YAML</h2>
+    <label for="customName">نام فایل دانلودی (بدون پسوند .yaml یا .txt):</label>
+    <input type="text" id="customName" value="sslsshnet-ss-warp" placeholder="مثلاً: my-warp-config">
+    <div class="btns">
+      <button type="button" class="btn-primary" onclick="generateYAML()">⚡ ساخت فایل yaml</button>
+      <button type="button" class="btn-copy" onclick="copyYAML()">📋 کپی yaml</button>
+      <button type="button" class="btn-ok" onclick="downloadYAML()">💾 دانلود yaml</button>
+    </div>
+    <div id="status" class="status"></div>
+    <textarea id="output" readonly placeholder="بعد از زدن «ساخت فایل yaml»، خروجی دقیق FlClash / Mihomo اینجا نمایش داده می‌شود..."></textarea>
+  </div>
+</div>
+
+<footer>
+  طراحی شده برای <a href="https://t.me/vpnclientpro3" target="_blank">@vpnclientpro3</a>
+</footer>
+
+<script>
+  function setStatus(msg, isErr) {
+    var el = document.getElementById('status');
+    el.textContent = msg;
+    el.className = isErr ? 'status err' : 'status';
+  }
+
+  document.getElementById('warpFile').addEventListener('change', function(e) {
+    var file = e.target.files[0];
+    if (!file) return;
+    document.getElementById('fileName').textContent = file.name;
+    var reader = new FileReader();
+    reader.onload = function(ev) {
+      document.getElementById('warpConf').value = ev.target.result;
+      setStatus('✅ فایل ' + file.name + ' با موفقیت بارگذاری شد.');
+    };
+    reader.onerror = function() {
+      setStatus('خطا در خواندن فایل.', true);
+    };
+    reader.readAsText(file, 'utf-8');
+  });
+
+  function decodeBase64Safe(str) {
+    str = str.replace(/-/g, '+').replace(/_/g, '/');
+    while (str.length % 4) str += '=';
+    return atob(str);
+  }
+
+  function parseWarpConf(text) {
+    var res = {
+      privateKey: '',
+      ip: '172.16.0.2/32',
+      mtu: 1280,
+      keepalive: 5,
+      publicKey: 'bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=',
+      presharedKey: '',
+      server: '162.159.192.43',
+      port: 3854,
+      allowedIps: ['0.0.0.0/0', '::/0'],
+      awgNum: {}
+    };
+
+    var numKeys = ['jc', 'jmin', 'jmax', 's1', 's2', 's3', 's4', 'h1', 'h2', 'h3', 'h4'];
+
+    var lines = text.split(/\r?\n/);
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i].trim();
+      if (!line || line.startsWith('#') || line.startsWith(';') || line.startsWith('[')) continue;
+      var eq = line.indexOf('=');
+      if (eq === -1) continue;
+      var key = line.slice(0, eq).trim().toLowerCase();
+      var val = line.slice(eq + 1).trim();
+
+      if (key === 'privatekey') res.privateKey = val;
+      else if (key === 'publickey') res.publicKey = val;
+      else if (key === 'presharedkey') res.presharedKey = val;
+      else if (key === 'mtu') { var m = parseInt(val, 10); if (!isNaN(m)) res.mtu = m; }
+      else if (key === 'persistentkeepalive') { var ka = parseInt(val, 10); if (!isNaN(ka)) res.keepalive = ka; }
+      else if (key === 'allowedips') {
+        var ips = val.split(',').map(function(s){ return s.trim(); }).filter(Boolean);
+        if (ips.length > 0) res.allowedIps = ips;
+      } else if (key === 'address') {
+        var addrs = val.split(',');
+        for (var j = 0; j < addrs.length; j++) {
+          var a = addrs[j].trim();
+          if (a && a.indexOf(':') === -1) {
+            res.ip = a.indexOf('/') === -1 ? a + '/32' : a;
+            break;
+          }
+        }
+      } else if (key === 'endpoint') {
+        var lastColon = val.lastIndexOf(':');
+        if (lastColon !== -1) {
+          res.server = val.slice(0, lastColon).replace(/^\[|\]$/g, '');
+          var p = parseInt(val.slice(lastColon + 1), 10);
+          if (!isNaN(p)) res.port = p;
+        }
+      } else if (numKeys.indexOf(key) !== -1) {
+        var num = parseInt(val, 10);
+        if (!isNaN(num)) res.awgNum[key] = num;
+      }
+    }
+    return res;
+  }
+
+  function parseSSLink(raw) {
+    raw = raw.trim();
+    if (!raw.startsWith('ss://')) throw new Error('لینک Shadowsocks باید با ss:// شروع شود.');
+    var hashIndex = raw.indexOf('#');
+    if (hashIndex !== -1) {
+      raw = raw.slice(0, hashIndex);
+    }
+    var body = raw.slice(5);
+    var qIndex = body.indexOf('?');
+    if (qIndex !== -1) body = body.slice(0, qIndex);
+
+    var method, password, server, port;
+    if (body.indexOf('@') !== -1) {
+      var parts = body.split('@');
+      var userInfo = parts[0];
+      if (userInfo.indexOf(':') === -1) {
+        userInfo = decodeBase64Safe(userInfo);
+      }
+      var mp = userInfo.split(':');
+      method = mp[0];
+      password = mp.slice(1).join(':');
+      var hp = parts[1].split(':');
+      port = parseInt(hp.pop(), 10) || 8080;
+      server = hp.join(':').replace(/^\[|\]$/g, '');
+    } else {
+      var decoded = decodeBase64Safe(body);
+      var atParts = decoded.split('@');
+      var mp2 = atParts[0].split(':');
+      method = mp2[0];
+      password = mp2.slice(1).join(':');
+      var hp2 = atParts[1].split(':');
+      port = parseInt(hp2.pop(), 10) || 8080;
+      server = hp2.join(':').replace(/^\[|\]$/g, '');
+    }
+    return {
+      server: server,
+      port: port,
+      cipher: method,
+      password: password
+    };
+  }
+
+  function generateYAML() {
+    var warpText = document.getElementById('warpConf').value.trim();
+    var ssText = document.getElementById('ssLink').value.trim();
+
+    if (!warpText) {
+      setStatus('لطفاً ابتدا متن کانفیگ وارپ (.conf) را پیست کنید یا فایل را انتخاب نمایید.', true);
+      return;
+    }
+    if (!ssText) {
+      setStatus('لطفاً ابتدا لینک ss:// را پیست کنید.', true);
+      return;
+    }
+
+    var w = parseWarpConf(warpText);
+    if (!w.privateKey) {
+      setStatus('در کانفیگ وارپ مقدار PrivateKey پیدا نشد.', true);
+      return;
+    }
+
+    var ss;
+    try {
+      ss = parseSSLink(ssText);
+    } catch (e) {
+      setStatus('خطا در خواندن لینک ss:// — فرمت را بررسی کنید.', true);
+      return;
+    }
+
+    var allowedIpsStr = '[' + w.allowedIps.map(function(ip){ return '"' + ip + '"'; }).join(', ') + ']';
+
+    var awgLines = [
+      '      jc: ' + (w.awgNum.hasOwnProperty('jc') ? w.awgNum.jc : 4),
+      '      jmin: ' + (w.awgNum.hasOwnProperty('jmin') ? w.awgNum.jmin : 40),
+      '      jmax: ' + (w.awgNum.hasOwnProperty('jmax') ? w.awgNum.jmax : 70),
+      '      s1: ' + (w.awgNum.hasOwnProperty('s1') ? w.awgNum.s1 : 0),
+      '      s2: ' + (w.awgNum.hasOwnProperty('s2') ? w.awgNum.s2 : 0),
+      '      s3: ' + (w.awgNum.hasOwnProperty('s3') ? w.awgNum.s3 : 0),
+      '      s4: ' + (w.awgNum.hasOwnProperty('s4') ? w.awgNum.s4 : 0),
+      '      h1: ' + (w.awgNum.hasOwnProperty('h1') ? w.awgNum.h1 : 1),
+      '      h2: ' + (w.awgNum.hasOwnProperty('h2') ? w.awgNum.h2 : 2),
+      '      h3: ' + (w.awgNum.hasOwnProperty('h3') ? w.awgNum.h3 : 3),
+      '      h4: ' + (w.awgNum.hasOwnProperty('h4') ? w.awgNum.h4 : 4),
+      '      version: 2'
+    ];
+
+    var awgBlock = '\n    amnezia-wg-option:\n' + awgLines.join('\n');
+    var pskLine = w.presharedKey ? '\n    pre-shared-key: "' + w.presharedKey + '"' : '';
+
+    var yaml =
+      '# sslsshnet - SS inside WARP chain for FlClash / Mihomo\n' +
+      '# VPN clientpro3 @vpnclientpro3\n' +
+      'mixed-port: 7890\n' +
+      'allow-lan: false\n' +
+      'mode: rule\n' +
+      'log-level: info\n' +
+      'ipv6: false\n' +
+      'unified-delay: true\n' +
+      'tcp-concurrent: true\n' +
+      'proxies:\n' +
+      '  - name: "WARP-OUTER"\n' +
+      '    type: wireguard\n' +
+      '    server: "' + w.server + '"\n' +
+      '    port: ' + w.port + '\n' +
+      '    private-key: "' + w.privateKey + '"\n' +
+      '    public-key: "' + w.publicKey + '"' + pskLine + '\n' +
+      '    ip: "' + w.ip + '"\n' +
+      '    allowed-ips: ' + allowedIpsStr + '\n' +
+      '    mtu: ' + w.mtu + '\n' +
+      '    persistent-keepalive: ' + w.keepalive + '\n' +
+      '    udp: true' + awgBlock + '\n' +
+      '  - name: "SS-INNER"\n' +
+      '    type: ss\n' +
+      '    server: "' + ss.server + '"\n' +
+      '    port: ' + ss.port + '\n' +
+      '    cipher: "' + ss.cipher + '"\n' +
+      '    password: "' + ss.password.replace(/"/g, '\\"') + '"\n' +
+      '    udp: true\n' +
+      '    dialer-proxy: "WARP-OUTER"\n' +
+      'proxy-groups:\n' +
+      '  - name: "SS-IN-WARP"\n' +
+      '    type: select\n' +
+      '    proxies: ["SS-INNER", "WARP-OUTER"]\n' +
+      'dns:\n' +
+      '  enable: true\n' +
+      '  ipv6: false\n' +
+      '  enhanced-mode: fake-ip\n' +
+      '  fake-ip-range: 198.18.0.1/16\n' +
+      '  respect-rules: true\n' +
+      '  nameserver: ["https://1.1.1.1/dns-query#SS-IN-WARP", "https://1.0.0.1/dns-query#SS-IN-WARP"]\n' +
+      '  proxy-server-nameserver: ["https://1.1.1.1/dns-query#SS-IN-WARP", "https://1.0.0.1/dns-query#SS-IN-WARP"]\n' +
+      '  default-nameserver: [1.1.1.1, 8.8.8.8]\n' +
+      'rules:\n' +
+      '  - GEOSITE,category-ir,DIRECT\n' +
+      '  - GEOIP,IR,DIRECT,no-resolve\n' +
+      '  - MATCH,SS-IN-WARP';
+
+    document.getElementById('output').value = yaml;
+    setStatus('✅ فایل YAML مطابق ساختار دقیق شما ساخته شد.');
+  }
+
+  function copyYAML() {
+    var out = document.getElementById('output');
+    if (!out.value) {
+      generateYAML();
+      if (!out.value) return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(out.value).then(function() {
+        setStatus('✅ کد YAML در کلیپ‌بورد کپی شد.');
+      }).catch(fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+    function fallbackCopy() {
+      out.select();
+      out.setSelectionRange(0, 999999);
+      try {
+        document.execCommand('copy');
+        setStatus('✅ کد YAML کپی شد.');
+      } catch (e) {
+        setStatus('کپی خودکار مسدود است؛ متن را دستی انتخاب و کپی کنید.', true);
+      }
+    }
+  }
+
+  function getCleanFileName() {
+    var raw = document.getElementById('customName').value.trim();
+    if (!raw) raw = 'sslsshnet-ss-warp';
+    raw = raw.replace(/\.(yaml|yml|txt)+$/i, '');
+    raw = raw.replace(/[\\/:*?"<>|]/g, '-');
+    return raw + '.yaml';
+  }
+
+  function downloadYAML() {
+    var content = document.getElementById('output').value;
+    if (!content) {
+      generateYAML();
+      content = document.getElementById('output').value;
+      if (!content) return;
+    }
+    var filename = getCleanFileName();
+    try {
+      var blob = new Blob([content], { type: 'application/x-yaml;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
+      setStatus('✅ دانلود فایل ' + filename + ' شروع شد.');
+    } catch (e) {
+      try {
+        var dataUrl = 'data:application/x-yaml;charset=utf-8,' + encodeURIComponent(content);
+        var a2 = document.createElement('a');
+        a2.href = dataUrl;
+        a2.download = filename;
+        document.body.appendChild(a2);
+        a2.click();
+        document.body.removeChild(a2);
+        setStatus('✅ دانلود از روش جایگزین انجام شد.');
+      } catch (e2) {
+        setStatus('مرورگر این محیط اجازه دانلود مستقیم نمی‌دهد؛ از دکمه «کپی yaml» استفاده کنید.', true);
+      }
+    }
+  }
+</script>
+</body>
+</html>
